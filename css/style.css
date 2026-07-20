@@ -1,0 +1,495 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#FFF8F5;
+    color:#3B2F2F;
+}
+
+.hero{
+    position:relative;
+    height:100vh;
+    background:url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    color:white;
+    padding:20px;
+}
+
+.subtitle{
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:14px;
+    margin-bottom:20px;
+    opacity:0.9;
+}
+
+.hero h1{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(64px, 12vw, 120px);
+    font-weight:400;
+    margin-bottom:10px;
+}
+
+.title{
+    font-size:24px;
+    margin-bottom:15px;
+    font-weight:300;
+}
+
+.date{
+    font-size:18px;
+    margin-bottom:35px;
+    letter-spacing:1px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 34px;
+    background:#B76E79;
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:500;
+    transition:0.3s ease;
+}
+
+.btn:hover{
+    background:#C89B7B;
+    transform:translateY(-2px);
+}
+
+.details{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px;
+}
+
+.details h2{
+    font-size:32px;
+    color:#B76E79;
+}
+/* ===========================
+   OUR STORY
+=========================== */
+
+.story{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:60px;
+
+    padding:100px 10%;
+
+    background:#fff8f5;
+
+    flex-wrap:wrap;
+}
+
+.story-image img{
+
+    width:420px;
+
+    border-radius:20px;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+    transition:.5s;
+
+}
+
+.story-image img:hover{
+
+    transform:scale(1.05);
+
+}
+
+.story-text{
+
+    max-width:500px;
+
+}
+
+.story-text h2{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:60px;
+
+    color:#b76e79;
+
+    margin-bottom:25px;
+
+}
+
+.story-text p{
+
+    font-size:18px;
+
+    color:#555;
+
+    line-height:1.9;
+
+    margin-bottom:20px;
+
+}
+/* ======================
+   COUNTDOWN
+====================== */
+
+.countdown{
+
+    padding:100px 10%;
+
+    text-align:center;
+
+    background:#fdf2ef;
+
+}
+
+.countdown h2{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:60px;
+
+    color:#b76e79;
+
+    margin-bottom:50px;
+
+}
+
+.timer{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:30px;
+
+    flex-wrap:wrap;
+
+}
+
+.box{
+
+    width:150px;
+
+    height:150px;
+
+    background:white;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:.4s;
+
+}
+
+.box:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.box span{
+
+    font-size:50px;
+
+    font-weight:bold;
+
+    color:#b76e79;
+
+}
+
+.box p{
+
+    margin-top:10px;
+
+    color:#666;
+
+    font-size:18px;
+
+}
+/*=============================
+        LOADER
+=============================*/
+
+#loader{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f8f4ef;
+    z-index:9999;
+}
+
+.invitation{
+
+    position:relative;
+
+    width:420px;
+
+    height:620px;
+
+    background:#fdf8f2;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,.15);
+
+    cursor:pointer;
+    transform-style: preserve-3d;
+    transition: transform .2s ease;
+
+}
+
+/* زخرفة خفيفة */
+
+.invitation::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:15px;
+
+    border:1px solid rgba(180,150,110,.25);
+
+    border-radius:12px;
+
+}
+
+/* الشريط */
+
+.ribbon{
+
+    position:absolute;
+
+    top:170px;
+
+    left:0;
+
+    width:100%;
+
+    height:14px;
+
+    background:#efe7dc;
+
+}
+
+/* البو */
+
+.bow{
+
+    position:absolute;
+
+    top:120px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    font-size:90px;
+
+    transition:.35s;
+
+}
+
+.invitation:hover .bow{
+
+    transform:translateX(-50%) scale(1.08);
+
+}
+
+/* المحتوى الداخلي */
+
+.inside-card{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px;
+
+    opacity:0;
+
+}
+
+.inside-card h1{
+
+    font-family:"Great Vibes",cursive;
+
+    font-size:64px;
+
+    color:#8d6a45;
+
+}
+
+.inside-card p{
+
+    margin:20px 0;
+
+    color:#666;
+
+    font-size:18px;
+
+}
+
+#openBtn{
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#caa56b;
+
+    color:#fff;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+}
+/* ==========================
+        SHINE EFFECT
+========================== */
+
+.shine{
+    position:absolute;
+    top:-50%;
+    left:-30%;
+    width:60px;
+    height:200%;
+    background:rgba(255,255,255,.45);
+    transform:rotate(25deg);
+    filter:blur(8px);
+    pointer-events:none;
+}
+/* ==========================
+      Falling Flowers
+========================== */
+
+#flowers{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.flower{
+    position: absolute;
+    top: -50px;
+    font-size: 22px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall{
+
+    from{
+        transform: translateY(0) rotate(0deg);
+        opacity:1;
+    }
+
+    to{
+        transform: translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+/* ==========================
+      Golden Sparkles
+========================== */
+
+#sparkles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:998;
+}
+
+.sparkle{
+
+    position:absolute;
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:#d4af37;
+
+    box-shadow:
+    0 0 10px #d4af37,
+    0 0 20px #d4af37;
+
+    animation: sparkleMove linear forwards;
+
+}
+
+@keyframes sparkleMove{
+
+    from{
+        transform:translateY(0) scale(.5);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-150px) scale(1.3);
+        opacity:0;
+    }
+
+}
