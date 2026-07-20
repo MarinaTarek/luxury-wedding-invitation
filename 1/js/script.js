@@ -70,23 +70,41 @@ invitation.addEventListener("click",()=>{
 
     const tl = gsap.timeline();
 
-    tl.to(bow,{
-        y:-120,
-        rotation:20,
-        duration:.8,
-        ease:"back.out(1.7)"
+    tl.to(invitation,{
+        scale:1.02,
+        duration:.2,
+        ease:"power1.out"
     })
+
+    .to(bow,{
+        y:-130,
+        rotation:25,
+        scale:1.15,
+        duration:.85,
+        ease:"back.out(1.9)"
+    },"-=0.1")
 
     .to(ribbon,{
         scaleX:0,
-        duration:.5
-    },"-=0.4")
+        duration:.5,
+        ease:"power2.in"
+    },"-=0.5")
 
-    .to(insideCard,{
+    .fromTo(insideCard,{
+        opacity:0,
+        y:30
+    },{
         opacity:1,
         y:0,
-        duration:.8
-    });
+        duration:.9,
+        ease:"power3.out"
+    },"-=0.3")
+
+    .to(invitation,{
+        scale:1,
+        duration:.3,
+        ease:"power1.out"
+    },"-=0.6");
 
 });
 
@@ -102,19 +120,64 @@ openBtn.addEventListener("click",()=>{
 
     tl.to(loader,{
         opacity:0,
-        duration:.8
+        duration:.8,
+        ease:"power2.inOut"
     })
 
     .set(loader,{
         display:"none"
     })
 
-    .to(hero,{
+    .fromTo(hero,{
+        opacity:0,
+        scale:1.08
+    },{
         opacity:1,
         scale:1,
-        duration:1
+        duration:1.3,
+        ease:"power3.out"
+    })
+
+    .fromTo(".hero-content > *",{
+        opacity:0,
+        y:24
+    },{
+        opacity:1,
+        y:0,
+        duration:.8,
+        stagger:.12,
+        ease:"power2.out"
+    },"-=0.7");
+
+});
+
+// =======================
+// Scroll Reveal
+// =======================
+
+const revealEls = document.querySelectorAll(".reveal, .reveal-scale");
+
+const revealObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry) => {
+
+        if(entry.isIntersecting){
+            entry.target.classList.add("active");
+            revealObserver.unobserve(entry.target);
+        }
+
     });
 
+},{
+    threshold:0.15,
+    rootMargin:"0px 0px -60px 0px"
+});
+
+revealEls.forEach((el) => revealObserver.observe(el));
+
+// Stagger gallery items slightly for a richer cascade
+document.querySelectorAll(".gallery-item").forEach((item, i) => {
+    item.style.transitionDelay = (i * 0.08) + "s";
 });
 
 // =======================
@@ -206,6 +269,42 @@ function createFlower(){
 }
 
 setInterval(createFlower,700);
+
+// =======================
+// Gallery Lightbox
+// =======================
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxClose = document.getElementById("lightboxClose");
+const galleryItems = document.querySelectorAll(".gallery-item img");
+
+galleryItems.forEach((img) => {
+
+    img.addEventListener("click", () => {
+
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add("active");
+
+    });
+
+});
+
+function closeLightbox(){
+    lightbox.classList.remove("active");
+    lightboxImg.src = "";
+}
+
+lightboxClose.addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", (e) => {
+    if(e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", (e) => {
+    if(e.key === "Escape") closeLightbox();
+});
 
 // =======================
 // Golden Sparkles
